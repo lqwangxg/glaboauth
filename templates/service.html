@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Service: {{.title}}</title>
+</head>
+<body>
+    <div class="container">
+        <h1>{{.title}}</h1>
+        <div class="jwt-display">
+            <strong>JWT:</strong>
+            {{if .jwt }}
+                <p>{{.jwt}}</p>
+            {{else}}
+                <p>null</p>
+            {{end}}
+        </div>
+    </div>
+</body>
+</html>

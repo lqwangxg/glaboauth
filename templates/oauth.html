@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>OAuth: {{.title}}</title>
+    <script lang="javascript">
+        window.addEventListener("load", (event) => {
+            var authUrl = document.getElementById("authUrl").value;
+            if(authUrl){
+                document.getElementById("authUrl").value="";
+                window.location.href = authUrl;
+            }
+        });
+    </script>
+</head>
+<body>
+    <h1>{{.title}}</h1>
+    <p>
+        {{.authUrl}}
+    </p>
+    <input type="hidden" id="authUrl" value="{{.authUrl}}" />
+    waiting...
+</body>
+</html>
