@@ -41,14 +41,22 @@ func main() {
 	r.Use(gin.Recovery())        // 1. Panic 安全保护
 	r.Use(gin.Logger())          // 2. 日志
 	r.Use(RequestIDMiddleware()) // 3. RequestID
+	// 4. CORS
+	var allowOrigins []string
+	if config.CorsDomains == "*" {
+		allowOrigins = []string{"*"}
+	} else {
+		allowOrigins = strings.Split(config.CorsDomains, ",")
+	}
+
 	r.Use(cors.New(cors.Config{
-		AllowOrigins:     []string{config.CorsDomains},
+		AllowOrigins:     allowOrigins,
 		AllowMethods:     []string{"GET", "POST", "PUT", "DELETE"},
 		AllowHeaders:     []string{"Origin", "Authorization", "Content-Type"},
 		ExposeHeaders:    []string{"Content-Length", "X-Request-Id"},
 		AllowCredentials: true,
 		MaxAge:           12 * time.Hour,
-	})) // 4. CORS
+	}))
 	r.Use(MetricsMiddleware()) // 5. Metrics
 	r.Use(AuthMiddleware())    // 6. 鉴权（如果某些路由要跳过，内部判断白名单即可）
 

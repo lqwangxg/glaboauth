@@ -5,7 +5,7 @@ type Config struct {
 	BaseUrl      string `env:"BASE_URL" envDefault:"http://localhost:3000" `
 	Port         string `env:"PORT" envDefault:"3000" `
 	TokenTimeOut string `env:"TOKEN_TIMEOUT" envDefault:"54000" ` //3600s*15=15h
-	CorsDomains  string `env:"CORS_DOMNAINS"`
+	CorsDomains  string `env:"CORS_DOMNAINS" envDefault:"*"`
 
 	ClientID     string `env:"OAUTH_CLINET_ID"`
 	ClientSecret string `env:"OAUTH_CLINET_SECRET"`
