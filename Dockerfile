@@ -1,4 +1,4 @@
-FROM golang:1.16-alpine3.17 AS build
+FROM golang:1.25-alpine AS build
 #===================================
 # Build the application from source
 WORKDIR /go/src/app
